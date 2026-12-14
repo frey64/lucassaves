@@ -30,12 +30,12 @@
 
     profile: {
       name: "Lucas Frey",
-      age: "14",
-      height: "5'6\"",
-      weight: "145 lbs",
+      age: "15",
+      height: "5'9\"",
+      weight: "155 lbs",
       hometown: "Highland, IL",
       position: "Goaltender",
-      jersey: "#95",
+      jersey: "#95, #1",
       currentTeams: [
         "Affton Americans 16U A1",
         "Highland Bulldogs Hockey Club (Varsity & JV)",
