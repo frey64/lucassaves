@@ -18,7 +18,7 @@
           caption: "Affton Americans 16U A1",
         },
         {
-          src: PREFIX + "assets/images/hero-nashville.jpg",
+          src: PREFIX + "assets/images/10.jpg",
           caption: "At a tournament in Nashville, TN",
         },
         {
