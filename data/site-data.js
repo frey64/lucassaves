@@ -14,8 +14,8 @@
       favicon: PREFIX + "assets/images/favicon.jpg",
       heroPhotos: [
         {
-          src: PREFIX + "assets/images/hero-edwardsville.jpg",
-          caption: "JV Bulldog game in Edwardsville, IL",
+          src: PREFIX + "assets/images/Hero-Affton.jpeg",
+          caption: "Affton Americans 16U A1",
         },
         {
           src: PREFIX + "assets/images/hero-nashville.jpg",
@@ -137,20 +137,6 @@
     ],
 
     schedule: [
-      {
-        id: "hhs-bulldogs-varsity-game-12",
-        team: "HHS Bulldogs Varsity",
-        teamKey: "varsity",
-        opponent: "Vs Edwardsville",
-        dateLabel: "Mon, Dec 14, 2026",
-        monthKey: "2026-12",
-        monthLabel: "December 2026",
-        timeLabel: "8:15 PM – 9:45 PM",
-        startISO: "2026-12-14T20:15:00-06:00",
-        endISO: "2026-12-14T21:45:00-06:00",
-        rink: "R.P. Lumber Center",
-        address: "6289 Tiger Dr, Edwardsville, IL 62025, USA",
-      },
       {
         id: "affton-16u-a1-game-12",
         team: "Affton 16U A1",
@@ -762,6 +748,16 @@
     },
   };
 
+  function getUpcomingGames(referenceDate) {
+    const nowMs = referenceDate ? new Date(referenceDate).getTime() : Date.now();
+    return LUCAS_DATA.schedule.filter(function (g) {
+      const cutoff = g.endISO || g.startISO;
+      return !cutoff || Date.parse(cutoff) > nowMs;
+    });
+  }
+
+  LUCAS_DATA.schedule = getUpcomingGames();
+
   function escapeHTML(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -825,5 +821,6 @@
     mapsUrl: mapsUrl,
     downloadICS: downloadICS,
     findGame: findGame,
+    getUpcomingGames: getUpcomingGames,
   };
 })();
