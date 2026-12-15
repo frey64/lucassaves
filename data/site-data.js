@@ -18,8 +18,8 @@
           caption: "JV Bulldog game in Edwardsville, IL",
         },
         {
-          src: PREFIX + "assets/images/hero-nashville.jpg",
-          caption: "At a tournament in Nashville, TN",
+          src: PREFIX + "assets/images/CO6A3348-1.jpg",
+          caption: "At a tournament in Louisville, KY",
         },
         {
           src: PREFIX + "assets/images/carshield-spring-2025.jpg",
