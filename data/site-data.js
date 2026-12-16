@@ -278,20 +278,6 @@
         address: "631 Lewis and Clark Blvd, East Alton, IL 62024, USA",
       },
       {
-        id: "hhs-bulldogs-varsity-game-27",
-        team: "HHS Bulldogs Varsity",
-        teamKey: "varsity",
-        opponent: "Vs Edwardsville",
-        dateLabel: "Tue, Jan 5, 2027",
-        monthKey: "2027-01",
-        monthLabel: "January 2027",
-        timeLabel: "9:00 PM – 10:30 PM",
-        startISO: "2027-01-05T21:00:00-06:00",
-        endISO: "2027-01-05T22:30:00-06:00",
-        rink: "R.P. Lumber Center",
-        address: "6289 Tiger Dr, Edwardsville, IL 62025, USA",
-      },
-      {
         id: "hhs-bulldogs-varsity-game-16",
         team: "HHS Bulldogs Varsity",
         teamKey: "varsity",
@@ -756,3 +742,85 @@
 
     contact: {
       email: "corey@lucassaves.com",
+      phone: "618-654-8684",
+      phoneHref: "tel:+16186548684",
+      address: "1001 Washington St, Highland, IL 62249",
+    },
+  };
+
+  function getUpcomingGames(referenceDate) {
+    const nowMs = referenceDate ? new Date(referenceDate).getTime() : Date.now();
+    return LUCAS_DATA.schedule.filter(function (g) {
+      const cutoff = g.endISO || g.startISO;
+      return !cutoff || Date.parse(cutoff) > nowMs;
+    });
+  }
+
+  LUCAS_DATA.schedule = getUpcomingGames();
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function mapsUrl(address) {
+    return (
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(address)
+    );
+  }
+
+  function toICSUtc(isoString) {
+    const d = new Date(isoString);
+    return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  }
+
+  function downloadICS(game) {
+    const icsLines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//LucasSaves//Hockey Schedule//EN",
+      "BEGIN:VEVENT",
+      "UID:" + game.id + "@lucassaves.com",
+      "DTSTAMP:" + toICSUtc(new Date().toISOString()),
+      "DTSTART:" + toICSUtc(game.startISO),
+      "DTEND:" + toICSUtc(game.endISO),
+      "SUMMARY:" + game.team + " " + game.opponent + " (Lucas #95)",
+      "LOCATION:" + game.rink + ", " + game.address,
+      "DESCRIPTION:Lucas Frey #95 Goalie Game — " + game.team + " " + game.opponent,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = game.id + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function findGame(id) {
+    return LUCAS_DATA.schedule.find(function (g) {
+      return g.id === id;
+    });
+  }
+
+  window.LUCAS_DATA = LUCAS_DATA;
+  window.LUCAS_UTILS = {
+    escapeHTML: escapeHTML,
+    mapsUrl: mapsUrl,
+    downloadICS: downloadICS,
+    findGame: findGame,
+    getUpcomingGames: getUpcomingGames,
+  };
+})();
