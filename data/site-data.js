@@ -19,7 +19,7 @@
         },
         {
           src: PREFIX + "assets/images/10.jpg",
-          caption: "At a tournament in Nashville, TN",
+          caption: "At a tournament in Louisville, KY",
         },
         {
           src: PREFIX + "assets/images/carshield-spring-2025.jpg",
