@@ -15,22 +15,41 @@
   if (overlayTeamsLink) overlayTeamsLink.textContent = "Teams Played For (" + D.teams.length + ")";
   if (teamsKicker) teamsKicker.textContent = D.teams.length + " CLUBS · ICE & ROLLER";
 
-  const findStat = function (shortLbl) {
-    const match = D.stats.items.find(function (it) { return it.shortLabel === shortLbl; });
+  const findTeamStat = function (team, shortLbl) {
+    const match = team.items.find(function (it) { return it.shortLabel === shortLbl; });
     return match ? match.value : "";
   };
+  const statTeams = Array.isArray(D.stats.teams)
+    ? D.stats.teams
+    : [{ key: "affton", club: D.stats.club, items: D.stats.items || [] }];
+
   const bentoStatClub = document.getElementById("bentoStatClub");
-  const bentoStatVal = document.getElementById("bentoStatVal");
-  const bentoStatMeta = document.getElementById("bentoStatMeta");
-  if (bentoStatClub) bentoStatClub.textContent = D.stats.club.toUpperCase() + " · YTD";
-  if (bentoStatVal) bentoStatVal.textContent = findStat("SAVE %") || ".900";
-  if (bentoStatMeta) {
-    bentoStatMeta.textContent =
-      "Save Percentage · " +
-      (findStat("SHOTS") || "93") +
-      " Shots Faced · " +
-      (findStat("PIM") || "0:00") +
-      " PIM";
+  const bentoTeamStats = document.getElementById("bentoTeamStats");
+  if (bentoStatClub) {
+    bentoStatClub.textContent = (D.stats.seasonLabel || "YTD TEAM STATS").toUpperCase();
+  }
+  if (bentoTeamStats) {
+    bentoTeamStats.innerHTML = statTeams
+      .map(function (tm) {
+        const wlt = findTeamStat(tm, "W-L-T");
+        const sv = findTeamStat(tm, "SAVE %");
+        const gaa = findTeamStat(tm, "GAA");
+        const so = findTeamStat(tm, "SO");
+        const metaParts = [wlt, gaa ? gaa + " GAA" : "", so ? so + " SO" : ""].filter(Boolean);
+        return (
+          '<div class="bento-stat-row ' + U.escapeHTML(tm.key || "") + '">' +
+            '<div class="bento-stat-left">' +
+              '<strong>' + U.escapeHTML(tm.club) + '</strong>' +
+              '<span>' + U.escapeHTML(metaParts.join(" · ")) + '</span>' +
+            '</div>' +
+            '<div class="bento-stat-right">' +
+              '<strong>' + U.escapeHTML(sv) + '</strong>' +
+              '<span>SV%</span>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join("");
   }
 
   // Mobile Fullscreen Overlay
@@ -156,16 +175,26 @@
     if (g) U.downloadICS(g);
   });
 
-  // Stats Ribbon & Trading Cards
-  document.getElementById("statsRibbon").innerHTML =
-    '<div class="ribbon-title">CURRENT CLUB STATS · ' + U.escapeHTML(D.stats.club.toUpperCase()) + '</div>' +
-    '<div class="ribbon-grid">' +
-      D.stats.items
-        .map(function (st) {
-          return '<div class="ribbon-cell"><strong>' + U.escapeHTML(st.value) + '</strong><span>' + U.escapeHTML(st.label) + '</span></div>';
-        })
-        .join("") +
-    '</div>';
+  // Stats Ribbons (Separated by Team) & Trading Cards
+  document.getElementById("statsRibbon").innerHTML = statTeams
+    .map(function (tm) {
+      return (
+        '<div class="stats-ribbon ' + U.escapeHTML(tm.key || "") + '">' +
+          '<div class="ribbon-title">' +
+            '<span class="ribbon-dot" aria-hidden="true"></span>' +
+            '<span>' + U.escapeHTML(tm.club.toUpperCase()) + ' · YTD STATS</span>' +
+          '</div>' +
+          '<div class="ribbon-grid">' +
+            tm.items
+              .map(function (st) {
+                return '<div class="ribbon-cell"><strong>' + U.escapeHTML(st.value) + '</strong><span>' + U.escapeHTML(st.label) + '</span></div>';
+              })
+              .join("") +
+          '</div>' +
+        '</div>'
+      );
+    })
+    .join("");
 
   document.getElementById("tradingGrid").innerHTML = D.awards
     .map(function (aw) {

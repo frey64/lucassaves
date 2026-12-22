@@ -327,7 +327,7 @@ a {
   width: 100%;
   height: 310px;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: 52% 45%;
 }
 
 .jersey-tag {
@@ -404,6 +404,76 @@ a {
   margin: 0 0 0.8rem;
   color: #cbd5e1;
   font-size: 0.9rem;
+}
+
+.bento-team-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.bento-stat-row {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bento-stat-row.varsity {
+  border-left-color: var(--crimson);
+}
+
+.bento-stat-row.jv {
+  border-left-color: #60a5fa;
+}
+
+.bento-stat-row.affton {
+  border-left-color: var(--gold);
+}
+
+.bento-stat-left strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.bento-stat-left span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  margin-top: 0.12rem;
+}
+
+.bento-stat-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.bento-stat-right strong {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.bento-stat-right span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  margin-top: 0.08rem;
 }
 
 .tile-link {
@@ -653,19 +723,62 @@ a {
 }
 
 /* Trading-Card Awards & Stats */
-.stats-ribbon {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  padding: 1.25rem;
+.stats-ribbons {
+  display: grid;
+  gap: 1rem;
   margin-bottom: 1.75rem;
 }
 
+.stats-ribbon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid var(--gold);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+.stats-ribbon.varsity {
+  border-left-color: var(--crimson);
+}
+
+.stats-ribbon.jv {
+  border-left-color: #60a5fa;
+}
+
+.stats-ribbon.affton {
+  border-left-color: var(--gold);
+}
+
 .ribbon-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--gold);
   margin-bottom: 0.85rem;
+}
+
+.ribbon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.stats-ribbon.varsity .ribbon-dot {
+  background: var(--crimson);
+}
+
+.stats-ribbon.jv .ribbon-dot {
+  background: #60a5fa;
+}
+
+.stats-ribbon.affton .ribbon-dot {
+  background: var(--gold);
 }
 
 .ribbon-grid {

@@ -90,14 +90,44 @@
     ],
 
     stats: {
-      club: "Affton Americans 16U A1 & Highland Bulldogs",
-      items: [
-        { label: "Win / Loss / Tie", value: "8-7-2", shortLabel: "W-L-T" },
-        { label: "YTD Save %", value: ".870", shortLabel: "SAVE %" },
-        { label: "GAA (Affton / Bulldogs)", value: "6.00 / 2.02", shortLabel: "GAA" },
-        { label: "YTD Shots Faced", value: "469", shortLabel: "SHOTS" },
-        { label: "YTD Goals Allowed", value: "61", shortLabel: "GA" },
-        { label: "Penalty Min", value: "0:00", shortLabel: "PIM" },
+      seasonLabel: "2026–2027 YTD TEAM STATS",
+      teams: [
+        {
+          key: "affton",
+          club: "Affton 16U A1",
+          items: [
+            { label: "Win / Loss / Tie", value: "2-10-0", shortLabel: "W-L-T" },
+            { label: "YTD Save %", value: ".887", shortLabel: "SAVE %" },
+            { label: "Goals Against Avg", value: "5.50", shortLabel: "GAA" },
+            { label: "Shots Faced", value: "587", shortLabel: "SHOTS" },
+            { label: "Penalty Min", value: "0:00", shortLabel: "PIM" },
+            { label: "Shutouts", value: "1", shortLabel: "SO" },
+          ],
+        },
+        {
+          key: "jv",
+          club: "Highland Bulldogs JV",
+          items: [
+            { label: "Win / Loss / Tie", value: "2-2-2", shortLabel: "W-L-T" },
+            { label: "YTD Save %", value: ".870", shortLabel: "SAVE %" },
+            { label: "Goals Against Avg", value: "2.85", shortLabel: "GAA" },
+            { label: "Shots Faced", value: "115", shortLabel: "SHOTS" },
+            { label: "Penalty Min", value: "0:00", shortLabel: "PIM" },
+            { label: "Shutouts", value: "1", shortLabel: "SO" },
+          ],
+        },
+        {
+          key: "varsity",
+          club: "Highland Bulldogs Varsity",
+          items: [
+            { label: "Win / Loss / Tie", value: "6-0-0", shortLabel: "W-L-T" },
+            { label: "YTD Save %", value: ".932", shortLabel: "SAVE %" },
+            { label: "Goals Against Avg", value: "1.17", shortLabel: "GAA" },
+            { label: "Shots Faced", value: "103", shortLabel: "SHOTS" },
+            { label: "Penalty Min", value: "0:00", shortLabel: "PIM" },
+            { label: "Shutouts", value: "4", shortLabel: "SO" },
+          ],
+        },
       ],
     },
 
@@ -105,7 +135,7 @@
       {
         year: "2024",
         badge: "2024 State Wars Awards",
-        title: "Team Missouri Top Goalie Competition Winner",
+        title: "2024 State Wars Top Goalie Competition Winner",
         image: PREFIX + "assets/images/award-state-wars.jpg",
         description:
           "This was an international roller hockey goalie competition. I faced shooters from many states, Canada, Great Britain, & even Australia!",
